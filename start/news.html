@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+    
+<head>
+    <meta charset="utf-8">
+    <title>REIRIE</title>
+    <link rel="stylesheet" href="css/ress.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <!-- 左サイドメニュー -->
+    <aside class="sidebar">
+      <img src="images/logo.png" alt="REIRIE Logo" class="logo">
+      <nav class="menu">
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="biography.html">BIOGRAPHY</a></li>
+            <li><a href="discography.html">DISCOGRAPHY</a></li>
+            <li><a href="news.html">NEWS</a></li>
+            <li><a href="special.html">SPECIAL</a></li>
+        </ul>
+      </nav>
+      <div class="sns-links">
+        <a href="https://twitter.com/REIRIEofficial" target="_blank">
+          <img src="images/twitter.png" alt="Twitter">
+        </a>
+        <a href="https://www.instagram.com/reirieofficial" target="_blank">
+          <img src="images/instagram.png" alt="Instagram">
+        </a>
+        <a href="https://www.youtube.com/@REIRIEofficial" target="_blank">
+          <img src="images/youtube.png" alt="YouTube">
+        </a>
+        <a href="https://www.tiktok.com/@reirieofficial" target="_blank">
+          <img src="images/tiktok.png" alt="TikTok">
+        </a>
+      </div>
+    </aside>
+
+
+    <main class="content">
+        <section class="news-section">
+            <h1 class="news-title">NEWS</h1>
+            
+            <div class="news-container">
+
+                <div class="news-date">2025.08.02</div>
+                <div class="news-sub-title"><a href="https://reirie.fanpla.jp/news/detail/52894">『BaD＝DoLL』リリース！</a></div>
+
+                <div class="news-date">2025.06.09</div>
+                <div class="news-sub-title"><a href="https://reirie.fanpla.jp/news/detail/48661">FILM GIGS - Twinning Fate at KT Zepp Yokohama - 上映のお知らせ</a></div>
+
+                <div class="news-date">2025.02.16</div>
+                <div class="news-sub-title"><a href="https://reirie.fanpla.jp/news/detail/41029">REIRIE Live Tour 2025 -Twinning Fate - 【グッズ情報&先行物販のお知らせ】</a></div>
+            </div>
+
+
+
+
+
+            
+        </section>
+        <section class="bio-section">
+            <h1 class="live-title">LIVE SCHEDULE</h1>
+            <div id="calendar"></div>
+            <div class="bio-image full">
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                    const calendarEl = document.getElementById('calendar');
+
+                    // モーダル要素を作成
+                    const modal = document.createElement('div');
+                    modal.className = 'fc-modal';
+                    modal.innerHTML = `
+                        <div class="fc-modal-content">
+                        <span class="fc-modal-close">&times;</span>
+                        <h2 id="fc-modal-title"></h2>
+                        <a id="fc-modal-link" href="#" class="fc-modal-btn">詳細はこちら</a>
+                        </div>
+                    `;
+                    document.body.appendChild(modal);
+
+                    const modalTitle = document.getElementById('fc-modal-title');
+                    const modalLink = document.getElementById('fc-modal-link');
+                    const closeBtn = modal.querySelector('.fc-modal-close');
+
+                    // 閉じる処理
+                    closeBtn.addEventListener('click', () => modal.style.display = 'none');
+                    window.addEventListener('click', (e) => {
+                        if (e.target === modal) modal.style.display = 'none';
+                    });
+
+                    const calendar = new FullCalendar.Calendar(calendarEl, {
+                        initialView: 'dayGridMonth',
+                        locale: 'ja', 
+                        eventColor: '#fff',      // 背景白
+                        eventTextColor: '#000',  // 文
+                        events: [
+                        {
+                            title: '【LIVE】REIRIE Summer Challenge 2025 漢祭り',
+                            start: '2025-08-01',
+                            url: 'https://reirie.fanpla.jp/news/detail/47710',
+                        },
+                        {
+                            title: '【LIVE】TOKYO IDOL FESTIVAL 2025 supported by にしたんクリニック    ',
+                            start: '2025-08-03',
+                            url:'https://reirie.fanpla.jp/live_information/detail/24677'
+                        },
+                        {
+                            title: '【LIVE】REIRIE SUMMER FESTIVAL 2025',
+                            start: '2025-08-07',
+                            url: 'https://reirie.fanpla.jp/news/detail/49990',
+                        },
+                        {
+                            title: '【LIVE】IDOL SUMMER JUNGLE',
+                            start: '2025-08-11',
+                            url:'https://reirie.fanpla.jp/news/detail/49990'
+                        },
+                        {
+                            title: '【LIVE】REIRIE Free Live JAM',
+                            start: '2025-09-12',
+                            url:'https://reirie.fanpla.jp/live_information/detail/27300'
+                        },
+                        {
+                            title: '【LIVE】SPARK 2025 in MAKUHARI',
+                            start: '2025-09-15',
+                            url:'https://reirie.fanpla.jp/live_information/detail/27301'
+                        },
+                        {
+                            title: '【LIVE】山田菜々 Presents「ナナフェス」',
+                            start: '2025-09-20',
+                            url:'https://reirie.fanpla.jp/live_information/detail/27302'
+                        },
+                        {
+                            title: '【LIVE】REIRIE Live Tour 2025 -BaD=DoLL-',
+                            start: '2025-09-28',
+                            url:'https://reirie.fanpla.jp/news/detail/52792'
+                        },
+                        {
+                            title: '【LIVE】UP-T presents かがやきフェス2025',
+                            start: '2025-10-11',
+                            url:'https://reirie.fanpla.jp/live_information/detail/24679'
+                        },
+                        {
+                            title: '【LIVE】IDOL KINGDOM TAIPEI',
+                            start: '2025-10-12',
+                            url:'https://reirie.fanpla.jp/live_information/detail/24676'
+                        },
+                        {
+                            title: '【LIVE】GIGA•GIGA SONIC presented by UtaTen / チェキチャ 〜推しし   か勝たん！君と僕とのギガ推し祭🏮〜',
+                            start: '2025-10-18',
+                            url:'https://reirie.fanpla.jp/live_information/detail/25759'
+                        },
+                    ],
+                        
+
+                    eventClick: function(info) {
+                        info.jsEvent.preventDefault(); // 直接リンクに飛ばないようにする
+
+                        modalTitle.textContent = info.event.title;
+
+                        if (info.event.url) {
+                            modalLink.href = info.event.url;
+                            modalLink.style.display = 'inline-block';
+                        } else {
+                            modalLink.style.display = 'none';
+                        }
+
+                        modal.style.display = 'flex';
+                    }
+                    });
+
+                calendar.render();
+                });
+                </script>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
